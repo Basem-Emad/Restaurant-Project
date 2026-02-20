@@ -1,0 +1,17 @@
+version: '3.8'
+services:
+  oracle:
+    image: gvenzl/oracle-xe:latest
+    container_name: oracle-db
+    ports:
+      - "1521:1521"
+    environment:
+      - ORACLE_PASSWORD=hr
+      - APP_USER=hr
+      - APP_USER_PASSWORD=hr
+      - ORACLE_DATABASE=orclpdb
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+
+volumes:
+  oracle_data:
