@@ -1,0 +1,75 @@
+<div class="container-xxl py-5">
+  <div class="container">
+    <div class="text-center">
+      <h5 class="section-title ff-secondary text-center text-primary fw-normal">Management</h5>
+      <h1 class="mb-5">{{ isEditMode ? 'Edit Product' : 'Add New Product' }}</h1>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-8">
+        <div class="wow fadeInUp" data-wow-delay="0.2s">
+          <form (ngSubmit)="onSubmit()" #productForm="ngForm">
+            <div class="row g-3">
+
+              <div class="col-md-12">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="name" name="name"
+                         [(ngModel)]="product.name" placeholder="Product Name" required>
+                  <label for="name">Product Name</label>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="number" class="form-control" id="price" name="price"
+                         [(ngModel)]="product.price" placeholder="Price" required>
+                  <label for="price">Price ($)</label>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="imagePath" name="imagePath"
+                         [(ngModel)]="product.imagePath" placeholder="Image Name" required>
+                  <label for="imagePath">Image Path (e.g., menu-1.jpg)</label>
+                </div>
+              </div>
+
+              <div class="col-md-12">
+                <div class="form-floating">
+                  <select class="form-select" id="category" name="categorySelect"
+                          [(ngModel)]="product.category.id" required>
+                    <option [ngValue]="null" disabled>-- Select Category --</option>
+                    <option *ngFor="let cat of categories" [ngValue]="cat.id">
+                      {{ cat.name }}
+                    </option>
+                  </select>
+                  <label for="category">Category</label>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="form-floating">
+                  <textarea class="form-control" placeholder="Description" id="description" name="description"
+                            [(ngModel)]="product.description" style="height: 150px" required></textarea>
+                  <label for="description">Description</label>
+                </div>
+              </div>
+
+              <div class="col-12 text-center mt-4">
+                <button class="btn btn-primary w-50 py-3" type="submit" [disabled]="!productForm.valid">
+                  <i class="bi bi-save me-2"></i>
+                  {{ isEditMode ? 'Save Changes' : 'Create Product' }}
+                </button>
+                <button class="btn btn-secondary w-25 py-3 ms-2" type="button" routerLink="/products">
+                  Cancel
+                </button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

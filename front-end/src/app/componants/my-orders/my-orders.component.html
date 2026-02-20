@@ -1,0 +1,37 @@
+<div class="container mt-5 pt-5">
+  <h4 class="fw-bold mb-4"><i class="bi bi-bag-check me-2 text-primary"></i>My Orders History</h4>
+
+  <div class="accordion shadow-sm" id="ordersAccordion">
+    <div class="accordion-item border-0 mb-3 rounded shadow-sm" *ngFor="let order of orders; let i = index">
+
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed bg-white" type="button"
+                [attr.data-bs-toggle]="'collapse'" [attr.data-bs-target]="'#collapse' + i">
+          <div class="d-flex justify-content-between w-100 align-items-center me-3">
+            <div>
+              <span class="fw-bold text-dark">{{ order.code }}</span>
+              <small class="text-muted ms-3">{{ order.totalNumber }} Items</small>
+            </div>
+            <span class="fw-bold text-success">{{ order.totalPrice | currency:'USD' }}</span>
+          </div>
+        </button>
+      </h2>
+
+      <div [id]="'collapse' + i" class="accordion-collapse collapse" data-bs-parent="#ordersAccordion">
+        <div class="accordion-body bg-light-subtle">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex align-items-center bg-transparent" *ngFor="let prod of order.products">
+              <img [src]="'assets/img/' + prod.imagePath"  class="rounded me-3" style="width: 50px; height: 50px; object-fit: cover;">
+              <div class="flex-grow-1">
+                <h6 class="mb-0 small fw-bold">{{ prod.name }}</h6>
+                <small class="text-muted">{{ prod.description | slice:0:50 }}...</small>
+              </div>
+              <span class="badge bg-secondary rounded-pill">{{ prod.price | currency:'USD' }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+<div class="tab-content">
+  <div *ngIf="isLoading" class="text-center p-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-2">جاري تحميل قائمة الطعام... | Loading Menu...</p>
+  </div>
+
+  <div id="tab-1" class="tab-pane fade show p-0 active" *ngIf="!isLoading">
+
+    <div *ngIf="products && products.length > 0; else noProducts" class="row g-4">
+
+      <div *ngFor="let pro of products; trackBy: trackByProductId" class="col-lg-6">
+        <div class="d-flex align-items-center">
+          <img class="flex-shrink-0 img-fluid rounded"
+               [src]="'/assets/img/' + pro.imagePath"
+               [alt]="pro.name"
+               style="width: 80px; height: 80px; object-fit: cover;">
+
+          <div class="w-100 d-flex flex-column text-start ps-4">
+            <h5 class="d-flex justify-content-between border-bottom pb-2">
+              <span>{{ pro.name }}</span>
+              <span class="text-primary">${{ pro.price }}</span>
+            </h5>
+            <small class="fst-italic text-muted">{{ pro.description }}</small>
+
+            <div class="mt-2 d-flex gap-2">
+              <button *ngIf="!isUserAdmin()"
+                      type="button"
+                      class="btn btn-danger col-lg-6"
+                      (click)="addToCart(pro)">
+                ADD to Cart
+              </button>
+
+              <button *ngIf="isUserAdmin()"
+                      class="btn btn-warning btn-sm"
+                      (click)="$event.stopPropagation(); onEditProduct(pro)">
+                <i class="bi bi-pencil-square"></i>
+              </button>
+
+              <button *ngIf="isUserAdmin()"
+                      class="btn btn-dark btn-sm"
+                      (click)="onDeleteProduct(pro.id)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 d-flex justify-content-center mt-5">
+        <ngb-pagination
+          [(page)]="page"
+          [pageSize]="size"
+          [collectionSize]="totalElements"
+          (pageChange)="onPageChange()"
+          [maxSize]="5"
+          [boundaryLinks]="true">
+        </ngb-pagination>
+      </div>
+    </div>
+
+    <ng-template #noProducts>
+      <div class="text-center p-5" *ngIf="!isLoading">
+        <h4 class="text-muted">لا توجد منتجات متاحة حالياً</h4>
+        <p>No products available at the moment.</p>
+      </div>
+    </ng-template>
+
+  </div>
+</div>

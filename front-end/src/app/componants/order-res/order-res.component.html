@@ -1,0 +1,38 @@
+<div class="container mt-5">
+  <div class="text-center mb-4">
+    <div class="display-1 text-success"><i class="fa fa-check-circle"></i></div>
+    <h2 class="fw-bold text-dark">تم تأكيد طلبك بنجاح!</h2>
+    <p class="text-muted">شكراً لثقتك بنا، نحن نعمل الآن على تجهيز طلبك بأفضل جودة.</p>
+  </div>
+
+  <div class="card shadow-sm border-0 mx-auto" style="max-width: 600px;">
+    <div class="card-header bg-primary text-white fw-bold py-3">
+      تفاصيل وملخص الطلب - Order Summary
+    </div>
+
+    <div class="card-body p-4">
+      <div class="row mb-3">
+        <div class="col-5 text-secondary">رقم الطلب (Order Code):</div>
+        <div class="col-7 fw-bold text-primary" id="orderCode">{{code}}</div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-5 text-secondary">إجمالي السعر (Total Price):</div>
+        <div class="col-7 fw-bold text-danger" id="totalPrice">{{totalPrice}} جنيه</div>
+      </div>
+
+      <div class="row mb-4">
+        <div class="col-5 text-secondary">عدد الأصناف (Total Items):</div>
+        <div class="col-7 fw-bold" id="totalNumber">{{totalNumber}}</div>
+      </div>
+
+      <hr>
+
+      <div class="text-center mt-4">
+        <button class="btn btn-warning btn-lg w-100 shadow-sm fw-bold" routerLink="/products">
+          <i class="fa fa-arrow-left"></i> Back to products page
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

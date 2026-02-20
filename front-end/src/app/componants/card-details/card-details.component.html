@@ -1,0 +1,66 @@
+<section class="ftco-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6 text-center mb-4">
+        <h1 class="heading-section">Orders</h1>
+      </div>
+    </div>
+    <div *ngIf="items.length > 0" class="row">
+      <div class="col-md-12">
+        <div class="table-wrap">
+          <table class="table">
+            <thead class="thead-primary">
+            <tr>
+              <th>&nbsp;</th>
+              <th>&nbsp;</th>
+              <th>Product</th>
+              <th>Price</th>
+              <th>ADD</th>
+              <th>Quantity</th>
+              <th>REMOVE</th>
+              <th>total</th>
+              <th>&nbsp;</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let it of items" class="alert" role="alert">
+              <td></td>
+              <td>
+                <img class="img rounded shadow-sm"
+                     src="../../../assets/img/{{it.imagePath}}"
+                     style="width: 80px; height: 80px; object-fit: cover;" />
+              </td>
+              <td>
+                <div class="email">
+                  <span class="itemName">{{it.name}} </span><br>
+                  <span>{{it.description}}</span>
+                </div>
+              </td>
+              <td>${{it.price}}</td>
+              <td class="quantity">
+                <a (click)="addProduct(it)" style="cursor: pointer;"><i class="fa fa-plus text-success"></i></a>
+              </td>
+              <td class="quantity">
+                <input disabled type="text" class="form-control text-center" value="{{it.quantity}}" style="width: 50px; display: inline-block;">
+              </td>
+              <td class="quantity">
+                <a (click)="decrementItem(it)" style="cursor: pointer;"><i class="fa fa-minus text-danger"></i></a>
+              </td>
+              <td>${{it.quantity * it.price}}</td>
+              <td>
+                <button type="button" class="close" (click)="removeItem(it)">
+                  <span aria-hidden="true">X</span>
+                </button>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+
+          <button type="button" (click)="takeOrder($event)" class="btn btn-success col-12 py-3 mt-3 shadow">
+            Take Order
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

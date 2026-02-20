@@ -1,0 +1,109 @@
+<div class="container-xxl position-relative p-0">
+  <div class="container-xxl py-5 bg-dark hero-header mb-5">
+    <div class="container text-center my-5 pt-5 pb-4">
+      <h1 class="display-3 text-white mb-3 animated slideInDown">Contact Us</h1>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb justify-content-center text-uppercase">
+          <li class="breadcrumb-item text-white active" aria-current="page">Contact</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<div class="container-xxl py-5">
+  <div class="container">
+    <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+      <h5 class="section-title ff-secondary text-center text-primary fw-normal">Contact Us</h5>
+      <h1 class="mb-5">Contact For Any Query</h1>
+    </div>
+    <div class="row g-4">
+      <div class="col-12">
+        <div class="row gy-4">
+          <div class="col-md-4">
+            <h5 class="section-title ff-secondary fw-normal text-start text-primary">Booking</h5>
+            <p><i class="fa fa-envelope-open text-primary me-2"></i>book@example.com</p>
+          </div>
+          <div class="col-md-4">
+            <h5 class="section-title ff-secondary fw-normal text-start text-primary">General</h5>
+            <p><i class="fa fa-envelope-open text-primary me-2"></i>info@example.com</p>
+          </div>
+          <div class="col-md-4">
+            <h5 class="section-title ff-secondary fw-normal text-start text-primary">Technical</h5>
+            <p><i class="fa fa-envelope-open text-primary me-2"></i>tech@example.com</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="wow fadeInUp" data-wow-delay="0.2s">
+          <form (ngSubmit)="sendMessage()">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="name" name="name"
+                         [(ngModel)]="contactData.name" placeholder="Your Name" required>
+                  <label for="name">Your Name</label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="email" class="form-control" id="email" name="email"
+                         [(ngModel)]="contactData.email" placeholder="Your Email" required>
+                  <label for="email">Your Email</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="subject" name="subject"
+                         [(ngModel)]="contactData.subject" placeholder="Subject">
+                  <label for="subject">Subject</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <textarea class="form-control" placeholder="Leave a message here" id="message"
+                            name="message" [(ngModel)]="contactData.message" style="height: 150px" required></textarea>
+                  <label for="message">Message</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <button class="btn btn-primary w-100 py-3" type="submit">Send Message</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="wow fadeInUp" data-wow-delay="0.3s">
+          <h5 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Your History</h5>
+
+          <div class="history-container" style="max-height: 500px; overflow-y: auto;">
+            <div *ngIf="historyMessages.length === 0" class="text-muted italic">
+              No message history found yet.
+            </div>
+
+            <div class="card mb-3 shadow-sm border-0 bg-light" *ngFor="let m of historyMessages">
+              <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <strong class="text-dark">{{m.subject}}</strong>
+                  <span [class]="m.replied ? 'badge bg-success' : 'badge bg-warning text-dark'">
+                    {{ m.replied ? 'Replied' : 'Pending' }}
+                  </span>
+                </div>
+                <p class="small mb-1 text-muted">{{m.message}}</p>
+
+                <div *ngIf="m.replied" class="mt-2 p-2 rounded bg-white border-start border-primary border-3">
+                  <small class="text-primary d-block fw-bold">Admin Response:</small>
+                  <small class="text-dark">{{m.adminReply}}</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

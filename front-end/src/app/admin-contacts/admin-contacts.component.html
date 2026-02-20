@@ -1,0 +1,57 @@
+<div class="container-xxl py-5">
+  <div class="container">
+    <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+      <h5 class="section-title ff-secondary text-center text-primary fw-normal">Admin Panel</h5>
+      <h1 class="mb-5">Customer Support Tickets</h1>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-12" *ngFor="let msg of messages">
+        <div class="card shadow-sm mb-4 wow fadeInUp" data-wow-delay="0.2s">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="text-primary m-0"><i class="fa fa-user me-2"></i>{{ msg.name }}</h5>
+              <span class="badge" [ngClass]="msg.replied ? 'bg-success' : 'bg-warning text-dark'">
+                {{ msg.replied ? 'Replied' : 'Pending' }}
+              </span>
+            </div>
+
+            <p><strong>Email:</strong> {{ msg.email }}</p>
+            <p><strong>Subject:</strong> {{ msg.subject }}</p>
+            <div class="bg-light p-3 rounded mb-3">
+              <strong>Message:</strong><br>
+              {{ msg.message }}
+            </div>
+
+            <hr>
+
+            <div class="reply-area">
+
+              <div *ngIf="!msg.replied">
+                <div class="form-floating mb-2">
+                  <textarea class="form-control" placeholder="Write your reply..."
+                            [(ngModel)]="msg.newReplyText" style="height: 100px"></textarea>
+                  <label>Your Official Reply</label>
+                </div>
+                <button class="btn btn-primary py-2 px-4" (click)="onReply(msg)">
+                  <i class="fa fa-paper-plane me-2"></i>Send Reply
+                </button>
+              </div>
+
+              <div *ngIf="msg.replied" class="alert alert-info m-0">
+                <h6 class="alert-heading"><i class="fa fa-reply me-2"></i>Admin Response:</h6>
+                <p class="mb-0">{{ msg.adminReply }}</p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 text-center" *ngIf="messages.length === 0">
+        <p class="text-muted">No messages yet.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
